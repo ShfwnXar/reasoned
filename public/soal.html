@@ -1,0 +1,104 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>REASONED — Latihan</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo"></div><h2>REASONED</h2></div>
+    <div class="nav">
+      <a href="dashboard.html">Dashboard</a>
+      <a class="active">Latihan</a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="card">
+      <h2 style="margin:0 0 8px;">Latihan (UTBK / TKA)</h2>
+      <div style="color:var(--muted);font-weight:800;">
+        Pilih mode, jurusan (jika TKA), mapel (atau MIX), jumlah soal, dan waktu (opsional).
+      </div>
+
+      <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin:12px 0;">
+        <label style="font-weight:900;">
+          Mode:
+          <select id="examSelect" class="select">
+            <option value="UTBK">UTBK</option>
+            <option value="TKA">TKA</option>
+          </select>
+        </label>
+
+        <label id="trackWrap" style="font-weight:900; display:none;">
+          Jurusan:
+          <select id="trackSelect" class="select">
+            <option value="SAINTEK">SAINTEK</option>
+            <option value="SOSHUM">SOSHUM</option>
+          </select>
+        </label>
+
+        <label style="font-weight:900;">
+          Mapel:
+          <select id="subjectSelect" class="select"></select>
+        </label>
+
+        <label style="font-weight:900;">
+          Jumlah Soal:
+          <select id="countSelect" class="select">
+            <option value="10">10</option>
+            <option value="15">15</option>
+            <option value="20">20</option>
+            <option value="25">25</option>
+            <option value="30">30</option>
+          </select>
+        </label>
+
+        <label style="font-weight:900;">
+          Waktu:
+          <select id="timeSelect" class="select">
+            <option value="0">Tanpa waktu</option>
+            <option value="10">10 menit</option>
+            <option value="15">15 menit</option>
+            <option value="20">20 menit</option>
+            <option value="25">25 menit</option>
+            <option value="30">30 menit</option>
+          </select>
+        </label>
+
+        <span id="timerBadge" class="pill" style="display:none;">⏳ 00:00</span>
+
+        <button class="btn-primary" id="btnGenerate">🚀 Mulai Latihan</button>
+        <button class="btn-secondary" id="btnSubmit" style="display:none;">Kumpulkan Jawaban</button>
+        <button class="btn-secondary" id="btnChat" style="display:none;">💬 Chat Pemahaman</button>
+      </div>
+
+      <div id="questionList"></div>
+      <div id="resultBox" style="margin-top:14px;"></div>
+
+      <div id="chatPanel" class="card" style="display:none; margin-top:12px; box-shadow:none;">
+        <b>💬 Tanya Pemahaman Lanjutan</b>
+        <div style="color:var(--muted); font-weight:800; margin-top:6px;">
+          Klik salah satu hasil Q untuk memilih soal yang dibahas, lalu tanyakan.
+        </div>
+
+        <div id="chatLog" style="margin-top:10px; display:flex; flex-direction:column; gap:10px;"></div>
+
+        <div style="display:flex; gap:10px; margin-top:12px;">
+          <input id="chatInput" class="select" style="flex:1;" placeholder="Contoh: 'konsep apa?' / 'rumus apa?' / 'jelasin langkahnya'">
+          <button class="btn-primary" id="chatSend">Kirim</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast">
+  <b id="toastTitle"></b>
+  <p id="toastMsg"></p>
+</div>
+
+<script src="app-soal.js"></script>
+</body>
+</html>
